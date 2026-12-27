@@ -7,7 +7,7 @@ A modern, 3D-inspired personal portfolio website built with **HTML5**, **CSS3**,
 ## Project Structure
 
 ```text
-AHAportfolio/
+Ahadul360.github.io/
 ├── index.html                  # Semantic HTML5, SEO metadata, Open Graph, Twitter Card & JSON-LD
 ├── assets/
 │   ├── css/
@@ -19,9 +19,13 @@ AHAportfolio/
 │   │   ├── three-scene.js      # Three.js 3D hero scene + WebGL fallback & cleanup
 │   │   ├── animations.js       # GSAP + ScrollTrigger entrance animations
 │   │   └── interactions.js     # Desktop custom cursor, magnetic buttons & 3D card tilt
-│   └── icons/
-│       └── favicon.svg         # Custom SVG favicon
-├── robots.txt                  # Search engine crawling rules
+│   ├── icons/
+│   │   └── favicon.svg         # Custom SVG favicon
+│   └── images/
+│       └── ahadul-profile.jpg  # Enhanced portfolio portrait
+├── .nojekyll                   # Disables Jekyll processing for faster static GitHub Pages deploys
+├── CNAME                       # Custom domain configuration for GitHub Pages (ahadul.com)
+├── robots.txt                  # Search engine crawling rules & sitemap reference
 ├── sitemap.xml                 # Sitemap for search engines
 └── README.md                   # Documentation & deployment guide
 ```
@@ -60,10 +64,11 @@ const AVAILABILITY_CONFIG = {
 ```
 
 ### 3. Canonical URL & Sitemap
-Once your custom domain is live:
-1. Uncomment and update the canonical tag in `index.html`:
+The site is pre-configured for the custom domain `https://ahadul.com/`. If you ever change the domain:
+1. Update `CNAME` in the repository root.
+2. Update the canonical and Open Graph URL tags (plus JSON-LD `url`) in `index.html`:
    `<link rel="canonical" href="https://yourdomain.com/" />`
-2. Update `<loc>https://yourdomain.com/</loc>` in `sitemap.xml`.
+3. Update `<loc>https://yourdomain.com/</loc>` in `sitemap.xml` and `Sitemap:` in `robots.txt`.
 
 ---
 
@@ -74,26 +79,27 @@ Because this is a pure static site (no build step or Node runtime required), all
 ---
 
 ### Option 1: GitHub Pages (Current Setup)
-1. Create a new repository on GitHub (e.g. `AHAportfolio` under `https://github.com/Ahadul360`).
-2. Initialize Git in your project folder and push to `main`:
+1. Create or rename your repository on GitHub to `Ahadul360.github.io` under `https://github.com/Ahadul360`.
+2. Initialize Git in your project folder (or update your existing remote) and push to `main`:
    ```bash
    git init
    git add .
    git commit -m "Initial portfolio release"
    git branch -M main
-   git remote add origin https://github.com/Ahadul360/AHAportfolio.git
+   git remote add origin https://github.com/Ahadul360/Ahadul360.github.io.git
    git push -u origin main
    ```
 3. On GitHub, open your repository's **Settings → Pages**.
 4. Under **Build and deployment**:
    - **Source**: `Deploy from a branch`
    - **Branch**: `main` and folder `/ (root)`
-5. Click **Save**. Within 1–2 minutes your portfolio will be live at:
-   `https://ahadul360.github.io/AHAportfolio/`
-   *(If you name the repository `Ahadul360.github.io`, it will be served directly at `https://ahadul360.github.io/`.)*
+5. Under **Custom domain**, enter `ahadul.com` (also tracked in `CNAME`), click **Save**, and enable **Enforce HTTPS** once the SSL certificate is provisioned.
+6. Within 1–2 minutes (after DNS propagation), your portfolio will be live at:
+   `https://ahadul.com/`
 
 > **Note:**
-> - When you connect a custom domain later under **Settings → Pages → Custom domain**, uncomment and set the canonical URL in `index.html` and update `<loc>` in `sitemap.xml`.
+> - `.nojekyll` is included in the repository root so GitHub Pages serves your static assets directly without running Jekyll.
+> - `CNAME` keeps `ahadul.com` bound to your GitHub Pages deployment across pushes.
 > - Moving from GitHub Pages to Shared Hosting or a VPS later requires no code changes because all CSS, JS, and icon paths are relative.
 
 ---
@@ -101,7 +107,7 @@ Because this is a pure static site (no build step or Node runtime required), all
 ### Option 2: Shared Hosting (cPanel / DirectAdmin / FTP) — Later
 1. Log in to your hosting **cPanel → File Manager** (or connect via SFTP/FTP using FileZilla).
 2. Navigate to the web root directory (usually `public_html/` or your addon domain's folder).
-3. Upload all files and folders (`index.html`, `robots.txt`, `sitemap.xml`, and `assets/`) directly into `public_html/` so `index.html` is at `public_html/index.html`.
+3. Upload all files and folders (`index.html`, `robots.txt`, `sitemap.xml`, and `assets/`) directly into `public_html/` so `index.html` is at `public_html/index.html` (`.nojekyll` and `CNAME` are only used by GitHub Pages and can be omitted on cPanel).
 4. Enable **SSL/TLS (AutoSSL / Let's Encrypt)** in cPanel so your site loads over `https://`.
 5. *(Recommended)* Create a `.htaccess` file in `public_html/` to enforce HTTPS, security headers, and static asset caching:
 
@@ -130,7 +136,7 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ### Option 3: VPS & Ops Deployment — Later
 
 #### 1. Deploy with Coolify (Recommended for Ops)
-1. Push this repository to GitHub (e.g. `https://github.com/Ahadul360/AHAportfolio`).
+1. Push this repository to GitHub (e.g. `https://github.com/Ahadul360/Ahadul360.github.io`).
 2. In your **Coolify** dashboard, click **+ New Resource → Public Repository** (or Private Repository with GitHub App).
 3. Select your repository and branch (`main`).
 4. Set **Build Pack** to **Static** (or **Nixpacks** with static site enabled) and **Publish Directory** to `/` (root).
@@ -138,18 +144,18 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 6. Click **Deploy**. Enable **Auto Deploy** webhook if you want updates on every `git push`.
 
 #### 2. Deploy Directly on a Linux VPS with Nginx
-1. Copy the project files to your VPS (e.g. `/var/www/ahadul-portfolio`):
+1. Copy the project files to your VPS (e.g. `/var/www/Ahadul360.github.io`):
    ```bash
-   sudo mkdir -p /var/www/ahadul-portfolio
-   scp -r ./* user@your-vps-ip:/var/www/ahadul-portfolio/
+   sudo mkdir -p /var/www/Ahadul360.github.io
+   scp -r ./* user@your-vps-ip:/var/www/Ahadul360.github.io/
    ```
-2. Create an Nginx server block at `/etc/nginx/sites-available/portfolio`:
+2. Create an Nginx server block at `/etc/nginx/sites-available/Ahadul360.github.io`:
    ```nginx
    server {
        listen 80;
        server_name yourdomain.com www.yourdomain.com;
 
-       root /var/www/ahadul-portfolio;
+       root /var/www/Ahadul360.github.io;
        index index.html;
 
        # Security headers
@@ -170,7 +176,7 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
    ```
 3. Enable the site, test config, and issue an SSL certificate with Certbot:
    ```bash
-   sudo ln -s /etc/nginx/sites-available/portfolio /etc/nginx/sites-enabled/
+   sudo ln -s /etc/nginx/sites-available/Ahadul360.github.io /etc/nginx/sites-enabled/
    sudo nginx -t && sudo systemctl reload nginx
    sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com
    ```

@@ -31,10 +31,6 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
-
-  .about-card-3d {
-    min-height: 300px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -165,8 +161,7 @@
   }
 
   .about-card-3d {
-    min-height: 260px;
-    padding: 36px 24px;
+    padding: 20px;
   }
 
   .about-lead {
